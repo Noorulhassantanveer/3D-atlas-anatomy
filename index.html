@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<meta name="theme-color" content="#101a2b"/>
+<title>Atlas 3D — Interactive Anatomy</title>
+<link rel="manifest" href="./manifest.webmanifest"/>
+<link rel="stylesheet" href="./styles.css"/>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">A3</div><div><strong>ATLAS 3D</strong><small>INTERACTIVE HUMAN ANATOMY</small></div></div>
+    <div class="top-actions"><span class="status-dot"></span><span class="status-text">3D LAB</span><button id="modeBtn" class="mode-btn">◐ Educational mode</button></div>
+  </header>
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="side-heading"><span>ANATOMY LIBRARY</span><span class="tiny-pill">MVP</span></div>
+      <label class="search-wrap">⌕ <input id="search" placeholder="Search structures..." /></label>
+      <div class="nav-label">SYSTEMS</div>
+      <div id="systemList" class="system-list">
+        <button class="system active" data-system="all"><span>◉</span> Full body <em>All</em></button>
+        <button class="system" data-system="skeleton"><span>♙</span> Skeletal <em>206</em></button>\n        <button class="system" data-system="bones206"><span>▦</span> Complete skeleton <em>206</em></button>
+        <button class="system" data-system="muscles"><span>✣</span> Muscular <em>600+</em></button>
+        <button class="system" data-system="arteries"><span>⌁</span> Arteries <em>Vascular</em></button>
+        <button class="system" data-system="nerves"><span>⌁</span> Nervous <em>Neural</em></button>
+        <button class="system" data-system="organs"><span>◈</span> Organs <em>Viscera</em></button>
+      </div>
+      <div class="nav-label layer-label">VISIBLE STRUCTURES <span id="visibleCount">12</span></div>
+      <div id="structureList" class="structure-list"></div>
+      <div class="sidebar-foot"><span class="foot-icon">ⓘ</span><span>Demonstration anatomy model<br/>Not for clinical diagnosis.</span></div>
+    </aside>
+    <section class="viewer-panel">
+      <div class="viewer-toolbar">
+        <div><span class="eyebrow">3D EXPLORER</span><h1 id="viewTitle">Full body overview</h1></div>
+        <div class="view-tools"><button id="labelsBtn" class="tool-btn active">⌗ Labels</button><button id="resetBtn" class="tool-btn">↺ Reset</button><button id="isolateBtn" class="tool-btn">◎ Isolate</button></div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="scene"></canvas>
+        <div class="orientation">ANTERIOR <span>•</span> SUPERIOR</div>
+        <div class="canvas-hint">DRAG TO ROTATE · SCROLL TO ZOOM · SELECT A STRUCTURE</div>
+        <div id="canvasLabels" class="canvas-labels"></div>
+        <div class="loading-cover" id="loading">Preparing 3D anatomy…</div>
+      </div>
+      <div class="viewer-bottom"><div class="legend"><span><i class="legend-dot bone"></i> Bone</span><span><i class="legend-dot muscle"></i> Muscle</span><span><i class="legend-dot vessel"></i> Artery</span><span><i class="legend-dot nerve"></i> Nerve</span><span><i class="legend-dot organ"></i> Organ</span></div><div class="zoom-controls"><button id="zoomOut">−</button><button id="zoomIn">+</button></div></div>
+    </section>
+    <aside class="details-panel">
+      <div class="detail-top"><span class="eyebrow">STRUCTURE INSPECTOR</span><span class="live-tag">● LIVE</span></div>
+      <div id="emptyState" class="empty-state"><div class="empty-icon">✧</div><h2>Select a structure</h2><p>Click any highlighted anatomical structure in the 3D viewer to inspect its details.</p></div>
+      <div id="detailContent" hidden>
+        <div id="detailType" class="type-chip">ANATOMICAL STRUCTURE</div>
+        <h2 id="detailName">Structure name</h2>
+        <p id="detailSubtitle" class="detail-subtitle"></p>
+        <div class="detail-actions"><button id="hideSelected">◉ Hide structure</button><button id="focusSelected">◎ Focus</button></div>
+        <div class="detail-section"><h3>OVERVIEW</h3><p id="detailDescription"></p></div>
+        <div class="detail-section"><h3>KEY ANATOMY</h3><div id="detailFacts" class="fact-list"></div></div>
+        <div class="detail-section"><h3>CLINICAL NOTE</h3><div id="clinicalNote" class="clinical-note"></div></div>
+        <div class="detail-section"><h3>STUDY STATUS</h3><div class="progress-row"><span>Prototype content</span><span class="prototype-badge">FOUNDATION</span></div></div>
+      </div>
+      <div class="inspector-footer">ATLAS 3D <span>BUILD 0.1.0</span></div>
+    </aside>
+  </main>
+  <footer class="mobile-footer"><span>ATLAS 3D</span><span>Interactive anatomy prototype</span></footer>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
