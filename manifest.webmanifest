@@ -1,0 +1,9 @@
+{
+  "name": "Atlas 3D Interactive Anatomy",
+  "short_name": "Atlas 3D",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101a2b",
+  "description": "Interactive 3D anatomy learning prototype"
+}
