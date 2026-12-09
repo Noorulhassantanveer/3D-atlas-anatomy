@@ -1,28 +1,56 @@
-# Atlas 3D — Anatomy Prototype 0.3: 206-Bone Inventory
+# Atlas 3D — Anatomy Prototype 0.4.0
 
-## Added in this milestone
-- Complete conventional adult 206-bone inventory (80 axial + 126 appendicular)
-- Separate records for each paired bone and each phalanx
-- Independent selectable/hideable 3D placeholder object for every inventory entry
-- Dedicated **Complete skeleton** navigation category
-- Anatomical region, overview, key study facts and clinical note for every bone
-- Searchable inventory with individual structure inspector
+## Build 04 — Dual Visual Modes
 
-## Run
+This release prepares the Atlas 3D interface for two visual presentation modes:
+
+- Realistic presentation mode.
+- Educational colour-coded presentation mode.
+- Responsive interface for Android and desktop.
+- Three.js module import map for browser module resolution.
+- Existing anatomy library and 206-entry skeleton inventory retained.
+
+## Existing anatomy inventory
+
+- Conventional adult 206-bone inventory (80 axial + 126 appendicular).
+- Separate records for paired bones and phalanges.
+- Individual selectable and hideable inventory entries.
+- Dedicated Complete skeleton navigation category.
+- Anatomical region, overview, study facts and clinical notes.
+- Searchable inventory and structure inspector.
+
+## Run locally
+
 Serve this directory over HTTP:
+
 ```bash
 python -m http.server 8000
 ```
-Open `http://localhost:8000`.
+
+Open http://localhost:8000.
+
+The application uses the Three.js module from jsDelivr. Internet access is required to load that dependency.
 
 ## Android and desktop
-The responsive PWA can be installed from a secure HTTPS deployment using a supported browser's install option. A store-distributable APK requires packaging/signing (for example, with Capacitor) and device testing.
 
-## Important model accuracy statement
-The inventory and object IDs are individually represented, but the generated bone meshes are schematic placeholders, not anatomically accurate 3D reconstructions. They do not yet reproduce every contour, foramen, articular surface, muscle attachment, variant or spatial relationship. Do not use for diagnosis, surgery, procedural planning or clinical decisions.
+The responsive Progressive Web App can be installed from a secure HTTPS deployment using a supported browser.
 
-## Production work still required
-- Replace placeholder meshes with rights-cleared, expert-reviewed, individually segmented GLB/glTF bone models.
-- Validate all 206 objects, orientation, dimensions and articulations against authoritative anatomical references.
-- Add clickable landmarks, foramina, fossae, processes and attachment sites as sub-structures.
-- Add source citations, asset licenses, accessibility, performance optimization and automated QA.
+A distributable Android APK requires packaging, signing and device testing, for example using Capacitor.
+
+## Model accuracy statement
+
+The 206-entry inventory is represented individually, but the current bone meshes remain schematic placeholders. The two visual modes are presentation options, not separate validated anatomical model datasets.
+
+This prototype is not intended for diagnosis, surgery, procedural planning or clinical decision-making.
+
+## Production work required
+
+- Integrate rights-cleared, expert-reviewed, individually segmented GLB/glTF anatomical models.
+- Validate all 206 bones, orientation, dimensions and articulations.
+- Add anatomical landmarks, foramina, fossae, processes and attachment sites.
+- Add source citations and asset licences.
+- Complete accessibility, performance optimisation and automated quality assurance.
+
+## Build version
+
+Atlas 3D Build 04 — 0.4.0
