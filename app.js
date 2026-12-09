@@ -5,13 +5,23 @@ const canvas=document.querySelector('#scene');
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0x101b2d);
 const camera=new THREE.PerspectiveCamera(38,1,.1,100); camera.position.set(0,1.3,7.8);
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.shadowMap.enabled=true; renderer.outputColorSpace=THREE.SRGBColorSpace;
-const controls=new OrbitControls(camera,renderer.domElement); 
-controls.enableDamping=true;
-controls.enableZoom=true;
-controls.zoomSpeed=1.5;
-controls.target.set(0,1.15,0);
-controls.minDistance=0.8;
-controls.maxDistance=20;
+
+document.querySelector('#zoomIn').onclick = () => {
+  const direction = camera.position.clone().sub(controls.target);
+  direction.multiplyScalar(0.65);
+  const distance = Math.max(0.12, direction.length());
+  direction.setLength(Math.max(0.12, distance));
+  camera.position.copy(controls.target).add(direction);
+  controls.update();
+};
+
+document.querySelector('#zoomOut').onclick = () => {
+  const direction = camera.position.clone().sub(controls.target);
+  direction.multiplyScalar(1.35);
+  direction.setLength(Math.min(30, direction.length()));
+  camera.position.copy(controls.target).add(direction);
+  controls.update();
+};
 scene.add(new THREE.HemisphereLight(0xd9eaff,0x26364b,2.0));
 const key=new THREE.DirectionalLight(0xffffff,2.4); key.position.set(4,7,6); scene.add(key);
 const rim=new THREE.DirectionalLight(0x66cfc4,1.1); rim.position.set(-4,3,-4); scene.add(rim);
