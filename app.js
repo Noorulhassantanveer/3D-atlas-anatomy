@@ -3,9 +3,15 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/exampl
 
 const canvas=document.querySelector('#scene');
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0x101b2d);
-const camera=new THREE.PerspectiveCamera(38,1,.1,100); camera.position.set(0,1.3,7.8);
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.shadowMap.enabled=true; renderer.outputColorSpace=THREE.SRGBColorSpace;
-
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.enableZoom = true;
+controls.zoomSpeed = 2.0;
+controls.minDistance = 0.12;
+controls.maxDistance = 30;
+controls.target.set(0, 1.15, 0);
+renderer.domElement.style.touchAction = 'none';
 document.querySelector('#zoomIn').onclick = () => {
   const direction = camera.position.clone().sub(controls.target);
   direction.multiplyScalar(0.65);
