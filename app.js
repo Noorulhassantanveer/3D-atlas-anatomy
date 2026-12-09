@@ -3,6 +3,16 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/exampl
 
 const canvas=document.querySelector('#scene');
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0x101b2d);
+const camera = new THREE.PerspectiveCamera(38, 1, 0.01, 100);
+camera.position.set(0, 1.3, 7.8);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas,
+  antialias: true,
+  alpha: false
+});
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.06;
@@ -20,7 +30,6 @@ document.querySelector('#zoomIn').onclick = () => {
   camera.position.copy(controls.target).add(direction);
   controls.update();
 };
-
 document.querySelector('#zoomOut').onclick = () => {
   const direction = camera.position.clone().sub(controls.target);
   direction.multiplyScalar(1.35);
